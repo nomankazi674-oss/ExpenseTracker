@@ -1,0 +1,19 @@
+expenses = []
+
+while True:
+    item = input("Enter expense name: ")
+    amount = float(input("Enter amount: "))
+
+    expenses.append({"item": item, "amount": amount})
+
+    more = input("Add more? (y/n): ")
+    if more.lower() != 'y':
+        break
+
+total = sum(exp["amount"] for exp in expenses)
+
+print("\nExpenses:")
+for exp in expenses:
+    print(f"{exp['item']}: ${exp['amount']}")
+
+print(f"\nTotal Spent: ${total}")
